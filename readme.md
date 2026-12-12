@@ -1,65 +1,47 @@
-# Interfacing a 16×2 LCD with Arduino UNO R4 WiFi Using an I2C Module
+# EXP — INTERFACING A 16×2 LCD WITH ARDUINO USING AN I2C MODULE  DISPLAY
 
-## Aim
-To interface a 16×2 LCD with Arduino UNO R4 WiFi using an I2C module and display sensor data on the LCD.
 
-## Hardware / Software Tools Required
-* Arduino UNO R4 WiFi
-* 16×2 LCD Display
-* I2C LCD Module
-* USB Cable
-* Jumper Wires
-* Breadboard
-* Arduino IDE
-* Wokwi Online Simulator
+# AIM
 
-## Circuit Connections
+To interface a **16×2 LCD display with Arduino using an I2C module** and display sensor data on the LCD.
 
-| I2C LCD Pin | Arduino UNO R4 WiFi |
-|-------------|----------------------|
-| VCC         | 5V                   |
-| GND         | GND                  |
-| SDA         | SDA                  |
-| SCL         | SCL                  |
+# Objectives
 
-## Working Principle
-The 16×2 LCD interfaces with the Arduino UNO R4 WiFi via an I2C module to reduce the required wiring.
+- To understand the operation of a 16×2 LCD.
+- To interface the LCD with Arduino using an I2C module.
+- To reduce the number of GPIO pins required for LCD communication.
+- To display the sensor readings on the LCD.
 
-Arduino UNO R4 WiFi
-↓
-I2C Interface
-↓
-16×2 LCD
-↓
-Display Data
+# Hardware / Software Tools Required
 
-## Procedure
 
-1. **Create the Wokwi Project**
-   * Open the Wokwi online simulator.
-   * Create a new project using Arduino UNO R4 WiFi.
-   * Add a 16×2 LCD with an I2C interface.
-   * Connect the LCD to the Arduino UNO R4 WiFi and verify connections.
+- Arduino UNO
+- 16×2 LCD Display
+- I2C LCD Module (PCF8574-based)
+- Breadboard
+- Jumper wires
+- USB cable
 
-2. **Connect the I2C LCD**
-   * Connect **VCC** to 5V.
-   * Connect **GND** to GND.
-   * Connect **SDA** to Arduino SDA.
-   * Connect **SCL** to Arduino SCL.
+# Software
 
-3. **Configure the Program**
-   * Open the Arduino IDE or Wokwi code editor.
-   * Include `<Wire.h>` and `<LiquidCrystal_I2C.h>` libraries.
-   * Create the LCD object with I2C address `0x27`.
-   * Initialise the LCD and turn ON the backlight.
+- Arduino IDE
+- Arduino C/C++ programming language
+- LiquidCrystal_I2C library
 
-4. **Run the Program**
-   * Start the Wokwi simulation.
-   * Observe the LCD backlight turning on and displaying text.
 
-## Program
+# Components
 
-```cpp
+### 16×2 LCD
+### I2C Module
+### Circuit Connections
+### I2C Communication
+### Working Principle
+
+
+
+# Arduino Program
+```
+
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
@@ -70,21 +52,25 @@ void setup()
   lcd.init();
   lcd.backlight();
 
-  lcd.setCursor(3, 0);
-  lcd.print("GAME OVER");
+  lcd.setCursor(0, 0);
+  lcd.print("embedded system");
 
-  lcd.setCursor(2, 1);
-  lcd.print("Score: 25");
+  lcd.setCursor(0, 1);
+  lcd.print("RAMALEKSHMI");
 }
 
 void loop()
 {
 }
+
 ```
-## Output
 
-<img width="1599" height="1053" alt="image" src="https://github.com/user-attachments/assets/0f249975-65b8-4ecd-ba55-f7e76d014b0c" />
+# Observation
+<img width="463" height="708" alt="image" src="https://github.com/user-attachments/assets/ebf9b28d-6795-43cf-a7a5-8cb92513d181" />
+
+<img width="1265" height="802" alt="image" src="https://github.com/user-attachments/assets/e37ef224-8237-4dbb-8c4e-0d00757eaa27" />
 
 
-## Result
-The 16×2 LCD interfaced successfully with the Arduino UNO R4 WiFi via an I2C module, and the text displayed correctly.
+# Result
+
+Thus, the **16×2 LCD was successfully interfaced with Arduino UNO using an I2C module**, The experiment demonstrates the use of **I2C communication ** in embedded and IoT applications.
